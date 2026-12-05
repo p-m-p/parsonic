@@ -11,7 +11,7 @@ packages/*/tsconfig.tsbuildinfo
 
 !packages/*/index.d.ts
 !packages/esbuild-plugin/*.js
-!packages/eleventy-plugin-examples/*.js
+!packages/eleventy-plugin-code-examples/*.js
 !packages/create-component/*.js
 
 packages/all/index.d.ts

@@ -1,5 +1,5 @@
 {
-  "name": "@parsonic/eleventy-plugin-examples",
+  "name": "@parsonic/eleventy-plugin-code-examples",
   "version": "0.0.0",
   "description": "Include linted, tested code samples in Eleventy posts, as whole files, regions or diffs",
   "main": "index.js",
@@ -20,7 +20,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/p-m-p/parsonic",
-    "directory": "packages/eleventy-plugin-examples"
+    "directory": "packages/eleventy-plugin-code-examples"
   },
   "scripts": {
     "lint": "eslint .",

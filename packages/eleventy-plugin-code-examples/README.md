@@ -1,4 +1,4 @@
-# Eleventy plugin examples
+# Eleventy plugin code examples
 
 Keep the code samples for your posts in their own files, where you can lint,
 type-check and test them, and include them in Markdown as fenced code blocks. A
@@ -12,14 +12,14 @@ shows is the code that runs.
 ## Installation
 
 ```sh
-pnpm add -D @parsonic/eleventy-plugin-examples
+pnpm add -D @parsonic/eleventy-plugin-code-examples
 ```
 
 The plugin needs Eleventy 3 or later.
 
 ```js
 // eleventy.config.js
-import examples from '@parsonic/eleventy-plugin-examples'
+import examples from '@parsonic/eleventy-plugin-code-examples'
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(examples)
@@ -165,7 +165,7 @@ the removed lines. `copyableCode` returns the code to copy from a fenced block's
 content and language.
 
 ```js
-import examples, { copyableCode } from '@parsonic/eleventy-plugin-examples'
+import examples, { copyableCode } from '@parsonic/eleventy-plugin-code-examples'
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(examples)
