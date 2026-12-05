@@ -6,6 +6,7 @@
     { "path": "./packages/back-to-top" },
     { "path": "./packages/copy-to-clipboard" },
     { "path": "./packages/create-component" },
+    { "path": "./packages/eleventy-plugin-examples" },
     { "path": "./packages/esbuild-plugin" },
     { "path": "./packages/share-button" },
     { "path": "./packages/theme-switch" }

@@ -16,6 +16,9 @@
       ],
       "outputs": ["*.d.ts", "*.d.ts.map", "tsconfig.tsbuildinfo"]
     },
+    "test": {
+      "inputs": ["**/*.js", "package.json"]
+    },
     "lint": {
       "inputs": ["../../eslint.config.base.js", "eslint.config.js", "**/*.js"]
     },

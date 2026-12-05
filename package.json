@@ -11,6 +11,7 @@
     "prepare": "husky",
     "release": "changeset publish",
     "storybook": "storybook dev -p 6006",
+    "test": "turbo run test",
     "types": "turbo run types"
   },
   "author": "Phil Parsons",

@@ -61,3 +61,24 @@ Add a theme switcher for dark and light mode or other website themes.
 ```
 
 [View the package](./packages/theme-switch) details for full usage instructions.
+
+## Eleventy plugin examples
+
+Include code samples that you lint and test in Eleventy posts, as whole files,
+named regions or diffs between versions.
+
+```js
+import examples from '@parsonic/eleventy-plugin-examples'
+
+export default function (eleventyConfig) {
+  eleventyConfig.addPlugin(examples)
+}
+```
+
+```liquid
+{% example "button/button.js", "render" %}
+{% exampleDiff "button/v1.js", "button/v2.js" %}
+```
+
+[View the package](./packages/eleventy-plugin-examples) details for full usage
+instructions.

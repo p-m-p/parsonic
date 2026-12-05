@@ -1,0 +1,52 @@
+{
+  "name": "@parsonic/eleventy-plugin-examples",
+  "version": "0.0.0",
+  "description": "Include linted, tested code samples in Eleventy posts, as whole files, regions or diffs",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "CHANGELOG.md",
+    "format.js",
+    "index.js",
+    "types"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/p-m-p/parsonic",
+    "directory": "packages/eleventy-plugin-examples"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "prepare": "cp ../../LICENSE ./",
+    "test": "node --test",
+    "types": "tsc"
+  },
+  "keywords": [
+    "11ty",
+    "code-samples",
+    "diff",
+    "eleventy",
+    "eleventy-plugin"
+  ],
+  "author": "Phil Parsons",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "11ty": {
+    "compatibility": ">=3.0.0"
+  },
+  "peerDependencies": {
+    "@11ty/eleventy": ">=3.0.0"
+  },
+  "dependencies": {
+    "diff": "^9.0.0"
+  }
+}

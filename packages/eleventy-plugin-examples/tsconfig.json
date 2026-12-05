@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.types.json",
+  "compilerOptions": {
+    "composite": true,
+    "declarationDir": "types",
+    "declarationMap": false
+  },
+  "include": ["./index.js", "./format.js"]
+}

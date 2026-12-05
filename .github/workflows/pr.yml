@@ -21,8 +21,11 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: .turbo
-          key: ${{ runner.os }}-turbo-${{ hashFiles('turbo.json', 'pnpm-lock.yaml') }}
+          key:
+            ${{ runner.os }}-turbo-${{ hashFiles('turbo.json', 'pnpm-lock.yaml')
+            }}
           restore-keys: |
             ${{ runner.os }}-turbo-
       - run: pnpm run build
       - run: pnpm run lint
+      - run: pnpm test
