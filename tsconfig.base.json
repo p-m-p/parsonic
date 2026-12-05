@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "allowJs": true,
-    "esModuleInterop": false,
     "lib": ["DOM", "ESNext"],
     "module": "nodenext",
     "moduleResolution": "nodenext",
