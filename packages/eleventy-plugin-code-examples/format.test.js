@@ -134,6 +134,40 @@ describe('diffExamples', () => {
       lines(' // new/a.ts', ' a')
     )
   })
+
+  test('keeps the context around each change and marks the gaps', () => {
+    const from = lines('a', 'b', 'c', 'd', 'e', 'f', 'g', 'h')
+    const to = lines('a', 'b', 'c', 'D', 'e', 'f', 'g', 'h')
+    assert.equal(
+      diffExamples(from, to, { context: 1 }),
+      lines('@@ … @@', ' c', '-d', '+D', ' e', '@@ … @@')
+    )
+  })
+
+  test('shows a gap of one line rather than marking it', () => {
+    const from = lines('a', 'b', 'c', 'd', 'e')
+    const to = lines('A', 'b', 'c', 'd', 'E')
+    assert.equal(
+      diffExamples(from, to, { context: 1 }),
+      lines('-a', '+A', ' b', ' c', ' d', '-e', '+E')
+    )
+  })
+
+  test('keeps the path comment above a gap', () => {
+    const from = lines('// a.ts', 'a', 'b', 'c', 'd')
+    const to = lines('// a.ts', 'a', 'b', 'c', 'D')
+    assert.equal(
+      diffExamples(from, to, { context: 1 }),
+      lines(' // a.ts', '@@ … @@', ' c', '-d', '+D')
+    )
+  })
+
+  test('shows every line when nothing changed', () => {
+    assert.equal(
+      diffExamples(lines('a', 'b', 'c'), lines('a', 'b', 'c'), { context: 0 }),
+      lines(' a', ' b', ' c')
+    )
+  })
 })
 
 describe('copyableCode', () => {
@@ -143,5 +177,12 @@ describe('copyableCode', () => {
 
   test('copies the new code from a diff', () => {
     assert.equal(copyableCode(lines(' a', '-b', '+c', ''), 'diff-js'), 'a\nc')
+  })
+
+  test('leaves the gap markers out of a diff', () => {
+    assert.equal(
+      copyableCode(lines('@@ … @@', ' a', '+b', '@@ … @@'), 'diff-js'),
+      'a\nb'
+    )
   })
 })

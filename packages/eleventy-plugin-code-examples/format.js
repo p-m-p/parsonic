@@ -74,15 +74,55 @@ export function formatExample(source, { file = '', region, filter } = {}) {
 // punctuation, like a closing brace, which could belong to any block
 const isSameLine = (a, b) => a === b || (a.trim() === b.trim() && /\w/.test(a))
 
+// Marks unchanged lines left out of a diff
+const gap = '@@ … @@'
+
+/**
+ * Keeps the lines within `context` lines of a change, and marks each run of
+ * lines left out with a gap. A run of one line is shown, as a gap marker would
+ * take its place anyway.
+ *
+ * @param {string[]} lines Diff lines, prefixed with `+`, `-` or a space
+ * @param {number} context
+ * @returns {string[]}
+ */
+function trimContext(lines, context) {
+  const changes = lines.flatMap((line, index) =>
+    line.startsWith(' ') ? [] : [index]
+  )
+  if (changes.length === 0) return lines
+  const isNearChange = (index) =>
+    changes.some((change) => Math.abs(change - index) <= context)
+  const trimmed = []
+  let skipped = []
+  const flush = () => {
+    trimmed.push(...(skipped.length > 1 ? [gap] : skipped))
+    skipped = []
+  }
+  for (const [index, line] of lines.entries()) {
+    if (isNearChange(index)) {
+      flush()
+      trimmed.push(line)
+    } else {
+      skipped.push(line)
+    }
+  }
+  flush()
+  return trimmed
+}
+
 /**
  * Diffs two formatted samples, prefixing each line with `+`, `-` or a space.
- * The new sample's path comment isn't shown as a change.
+ * The new sample's path comment isn't shown as a change. With `context`, only
+ * that many unchanged lines are kept either side of each change, like a
+ * unified diff.
  *
  * @param {string} fromCode
  * @param {string} toCode
+ * @param {{ context?: number }} [options]
  * @returns {string}
  */
-export function diffExamples(fromCode, toCode) {
+export function diffExamples(fromCode, toCode, { context } = {}) {
   let from = fromCode.split('\n')
   let to = toCode.split('\n')
   let header = []
@@ -91,16 +131,17 @@ export function diffExamples(fromCode, toCode) {
     to = to.slice(1)
     if (pathComment.test(from[0])) from = from.slice(1)
   }
-  const lines = diffArrays(from, to, { comparator: isSameLine }).flatMap(
+  let lines = diffArrays(from, to, { comparator: isSameLine }).flatMap(
     ({ added, removed, value }) =>
       value.map((line) => (added ? '+' : removed ? '-' : ' ') + line)
   )
+  if (context !== undefined) lines = trimContext(lines, context)
   return [...header, ...lines].join('\n')
 }
 
 /**
  * The code a reader copies from a fenced block. For a diff that's the new
- * code, without removed lines or markers.
+ * code, without removed lines, markers or gaps.
  *
  * @param {string} content The fence's content
  * @param {string} [info] The fence's info string, such as `js` or `diff-js`
@@ -110,7 +151,7 @@ export function copyableCode(content, info = '') {
   return info.startsWith('diff-')
     ? content
         .split('\n')
-        .filter((line) => !line.startsWith('-'))
+        .filter((line) => !line.startsWith('-') && line !== gap)
         .map((line) => line.slice(1))
         .join('\n')
         .trim()

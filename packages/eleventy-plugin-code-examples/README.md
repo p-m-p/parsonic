@@ -133,6 +133,7 @@ pre[class*='language-diff-'] .token.deleted-sign {
 eleventyConfig.addPlugin(examples, {
   directory: 'examples',
   filter: (line, { file, region }) => true,
+  context: undefined,
 })
 ```
 
@@ -158,11 +159,32 @@ eleventyConfig.addPlugin(examples, {
 To keep a directive in a sample, use the form that sits at the end of a line,
 such as `// eslint-disable-line`, or check the file in the filter.
 
+### `context`
+
+How many unchanged lines a diff keeps either side of each change, like a unified
+diff on GitHub. Defaults to every line, so a diff shows the whole sample.
+
+```js
+eleventyConfig.addPlugin(examples, { context: 3 })
+```
+
+Each run of lines a diff leaves out becomes an `@@ … @@` line, which syntax
+highlighters mark as a `coord` token. A run of one line is shown instead, as the
+marker would take its place. Style the marker so it reads as a gap rather than
+code.
+
+```css
+pre[class*='language-diff-'] .token.coord {
+  color: gray;
+  display: block;
+}
+```
+
 ## Copy buttons
 
-A copy button on a diff should copy the new code, not the `+` and `-` markers or
-the removed lines. `copyableCode` returns the code to copy from a fenced block's
-content and language.
+A copy button on a diff should copy the new code, not the `+` and `-` markers,
+the removed lines or the gap markers. `copyableCode` returns the code to copy
+from a fenced block's content and language.
 
 ```js
 import examples, { copyableCode } from '@parsonic/eleventy-plugin-code-examples'

@@ -55,6 +55,16 @@ test('includes a diff between two samples', () => {
   )
 })
 
+test('trims a diff to the context option', () => {
+  writeFileSync(path.join(directory, 'long1.js'), 'a\nb\nc\nd\n')
+  writeFileSync(path.join(directory, 'long2.js'), 'a\nb\nc\nD\n')
+  const { shortcodes } = setup({ directory, context: 1 })
+  assert.equal(
+    shortcodes.exampleDiff('long1.js', 'long2.js'),
+    '```diff-js\n@@ … @@\n c\n-d\n+D\n```'
+  )
+})
+
 test('names the sample when it cannot be included', () => {
   const { shortcodes } = setup({ directory })
   assert.throws(

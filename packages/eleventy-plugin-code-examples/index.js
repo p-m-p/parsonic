@@ -18,6 +18,8 @@ const fence = (info, code) => `\`\`\`${info}\n${code}\n\`\`\``
  * @property {import('./format.js').LineFilter} [filter] Return `false` to hide
  *   a line, such as a lint directive. Runs after region markers are removed
  *   and before indentation is.
+ * @property {number} [context] How many unchanged lines a diff keeps either
+ *   side of each change. Defaults to every line.
  */
 
 /**
@@ -34,7 +36,7 @@ const fence = (info, code) => `\`\`\`${info}\n${code}\n\`\`\``
  */
 export default function examplesPlugin(
   eleventyConfig,
-  { directory = 'examples', filter } = {}
+  { directory = 'examples', filter, context } = {}
 ) {
   eleventyConfig.versionCheck(eleventy.compatibility)
 
@@ -60,7 +62,7 @@ export default function examplesPlugin(
   eleventyConfig.addShortcode('exampleDiff', (fromFile, toFile, region) =>
     fence(
       `diff-${language(toFile)}`,
-      diffExamples(read(fromFile, region), read(toFile, region))
+      diffExamples(read(fromFile, region), read(toFile, region), { context })
     )
   )
 }

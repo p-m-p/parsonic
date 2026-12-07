@@ -44,16 +44,27 @@ export declare function formatExample(
 ): string
 /**
  * Diffs two formatted samples, prefixing each line with `+`, `-` or a space.
- * The new sample's path comment isn't shown as a change.
+ * The new sample's path comment isn't shown as a change. With `context`, only
+ * that many unchanged lines are kept either side of each change, like a
+ * unified diff.
  *
  * @param {string} fromCode
  * @param {string} toCode
+ * @param {{ context?: number }} [options]
  * @returns {string}
  */
-export declare function diffExamples(fromCode: string, toCode: string): string
+export declare function diffExamples(
+  fromCode: string,
+  toCode: string,
+  {
+    context,
+  }?: {
+    context?: number
+  }
+): string
 /**
  * The code a reader copies from a fenced block. For a diff that's the new
- * code, without removed lines or markers.
+ * code, without removed lines, markers or gaps.
  *
  * @param {string} content The fence's content
  * @param {string} [info] The fence's info string, such as `js` or `diff-js`

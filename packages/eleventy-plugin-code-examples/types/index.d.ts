@@ -11,6 +11,11 @@ export type ExamplesOptions = {
    * and before indentation is.
    */
   filter?: import('./format.js').LineFilter
+  /**
+   * How many unchanged lines a diff keeps either
+   * side of each change. Defaults to every line.
+   */
+  context?: number
 }
 /**
  * @typedef {object} ExamplesOptions
@@ -19,6 +24,8 @@ export type ExamplesOptions = {
  * @property {import('./format.js').LineFilter} [filter] Return `false` to hide
  *   a line, such as a lint directive. Runs after region markers are removed
  *   and before indentation is.
+ * @property {number} [context] How many unchanged lines a diff keeps either
+ *   side of each change. Defaults to every line.
  */
 /**
  * Includes code samples kept in their own files, so they can be linted,
@@ -34,5 +41,5 @@ export type ExamplesOptions = {
  */
 export default function examplesPlugin(
   eleventyConfig: any,
-  { directory, filter }?: ExamplesOptions
+  { directory, filter, context }?: ExamplesOptions
 ): void
