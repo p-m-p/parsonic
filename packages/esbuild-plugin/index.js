@@ -18,7 +18,7 @@ export function cssImports(options) {
           const plugins = []
 
           if (options?.minify) {
-            plugins.push(cssnano({ preset: 'default' }))
+            plugins.push(cssnano())
           }
 
           const styles = await readFile(args.path, 'utf8')
