@@ -1,6 +1,6 @@
 {
   "name": "@parsonic/eleventy-plugin-code-examples",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Include linted, tested code samples in Eleventy posts, as whole files, regions or diffs",
   "main": "index.js",
   "types": "index.d.ts",
