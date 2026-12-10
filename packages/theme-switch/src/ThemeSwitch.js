@@ -13,6 +13,10 @@ import stylesheet from './style.css' with { type: 'css' }
  * @attr {string} [data-light-label] - ARIA label for the light theme button
  * @attr {string} [data-theme] - The currently active theme
  * @attr {string} [data-event-name] - The name of the theme switch event
+ * @attr {boolean} [data-transition] - Reveal the new theme in a circle that
+ * grows from the control, with a view transition
+ *
+ * @cssprop [--ts-transition-duration=500ms] - Duration of the reveal
  *
  * @slot - Default slot for the theme switch control
  * @csspart button-bar - Style the button bar
@@ -174,22 +178,92 @@ export default class ThemeSwitch extends HTMLElement {
         })
       )
     ) {
-      if (strategy === 'class') {
-        if (document.documentElement.classList.contains(this.dataset.theme)) {
-          document.documentElement.classList.remove(this.dataset.theme)
-        }
-        document.documentElement.classList.add(theme)
-      } else if (strategy === 'attribute') {
-        document.documentElement.dataset.theme = theme
-      }
+      const control = button ?? ev.target
 
-      this.dataset.theme = theme
-
-      if (this.#buttons.length > 1) {
-        this.#buttons.forEach((b) =>
-          b.setAttribute('aria-pressed', b.value === theme)
+      if (this.#canTransition()) {
+        const transition = document.startViewTransition(() =>
+          this.#applyTheme(strategy, theme)
         )
+        // `ready` rejects when the transition is skipped, and the theme still
+        // changes without the reveal
+        transition.ready.then(() => this.#reveal(control)).catch(() => {})
+      } else {
+        this.#applyTheme(strategy, theme)
       }
     }
+  }
+
+  #applyTheme(strategy, theme) {
+    if (strategy === 'class') {
+      if (document.documentElement.classList.contains(this.dataset.theme)) {
+        document.documentElement.classList.remove(this.dataset.theme)
+      }
+      document.documentElement.classList.add(theme)
+    } else if (strategy === 'attribute') {
+      document.documentElement.dataset.theme = theme
+    }
+
+    this.dataset.theme = theme
+
+    if (this.#buttons.length > 1) {
+      this.#buttons.forEach((b) =>
+        b.setAttribute('aria-pressed', b.value === theme)
+      )
+    }
+  }
+
+  #canTransition() {
+    return (
+      this.dataset.transition !== undefined &&
+      typeof document.startViewTransition === 'function' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+  }
+
+  #transitionDuration() {
+    const value = getComputedStyle(this)
+      .getPropertyValue('--ts-transition-duration')
+      .trim()
+    const time = parseFloat(value)
+
+    if (Number.isNaN(time)) {
+      return 500
+    }
+
+    return value.endsWith('ms') ? time : time * 1000
+  }
+
+  /**
+   * Grows the new theme in a circle from the centre of the control, over the
+   * old theme
+   */
+  #reveal(control) {
+    const { left, top, width, height } = control.getBoundingClientRect()
+    const x = left + width / 2
+    const y = top + height / 2
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    )
+    const options = { duration: this.#transitionDuration(), easing: 'ease-out' }
+
+    // Replace the default cross-fade: both snapshots stay opaque and unblended
+    // while the new one grows over the old
+    const opaque = { opacity: [1, 1], mixBlendMode: ['normal', 'normal'] }
+
+    document.documentElement.animate(opaque, {
+      ...options,
+      pseudoElement: '::view-transition-old(root)',
+    })
+    document.documentElement.animate(
+      {
+        clipPath: [
+          `circle(0 at ${x}px ${y}px)`,
+          `circle(${radius}px at ${x}px ${y}px)`,
+        ],
+        ...opaque,
+      },
+      { ...options, pseudoElement: '::view-transition-new(root)' }
+    )
   }
 }
