@@ -1,5 +1,12 @@
 # @parsonic/theme-switch
 
+## 1.3.0
+
+### Minor Changes
+
+- 0781937: Reveal the new theme in a circle from the selected button with the
+  `data-transition` attribute
+
 ## 1.2.2
 
 ### Patch Changes
