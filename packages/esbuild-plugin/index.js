@@ -51,23 +51,29 @@ export function htmlMinify() {
     setup(build) {
       build.onLoad({ filter: /.*/ }, async (args) => {
         const fileContent = await readFile(args.path, 'utf8')
-        const contents = fileContent.replace(
-          /innerHTML\s*=\s*`([^`]+)`/,
-          (_, html) => {
-            try {
-              const minifiedHtml = minify(html, {
-                collapseWhitespace: true,
-                minifyCSS: true,
-                minifyJS: true,
-                removeComments: true,
-              })
+        const match = fileContent.match(/innerHTML\s*=\s*`([^`]+)`/)
 
-              return `innerHTML = \`${minifiedHtml}\``
-            } catch (e) {
-              console.log(e)
-              return `innerHTML = \`${html}\``
-            }
-          }
+        if (!match) {
+          return { contents: fileContent, watchFiles: [args.path] }
+        }
+
+        let html = match[1]
+
+        try {
+          html = await minify(html, {
+            collapseWhitespace: true,
+            minifyCSS: true,
+            minifyJS: true,
+            removeComments: true,
+          })
+        } catch (e) {
+          console.log(e)
+        }
+
+        // A function, so the $ in template expressions isn't a replacement pattern
+        const contents = fileContent.replace(
+          match[0],
+          () => `innerHTML = \`${html}\``
         )
 
         return {
