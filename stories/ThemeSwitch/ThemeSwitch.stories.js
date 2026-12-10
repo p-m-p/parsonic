@@ -21,6 +21,13 @@ export const AttributeStrategy = {
     html`<test-theme-switch data-strategy="attribute"></test-theme-switch>`,
 }
 
+export const Transition = {
+  render: () =>
+    html`<test-theme-switch
+      data-strategy="attribute"
+      data-transition></test-theme-switch>`,
+}
+
 export const IconSlots = {
   render: () =>
     html`<test-theme-switch data-strategy="attribute"

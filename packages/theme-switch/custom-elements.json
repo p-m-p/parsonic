@@ -10,6 +10,13 @@
           "kind": "class",
           "description": "",
           "name": "ThemeSwitch",
+          "cssProperties": [
+            {
+              "description": "Duration of the reveal",
+              "name": "--ts-transition-duration",
+              "default": "500ms"
+            }
+          ],
           "cssParts": [
             {
               "description": "Style the button bar",
@@ -66,15 +73,79 @@
                 }
               ],
               "description": "Defines the custom element with provided tag name"
+            },
+            {
+              "kind": "field",
+              "name": "#buttons",
+              "privacy": "private",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "method",
+              "name": "#activeTheme",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#handleThemeSwitch",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "ev"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#applyTheme",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "strategy"
+                },
+                {
+                  "name": "theme"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#canTransition",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#transitionDuration",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#reveal",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "control"
+                }
+              ],
+              "description": "Grows the new theme in a circle from the centre of the control, over the\nold theme"
             }
           ],
           "events": [
             {
-              "name": "themeSwitch",
+              "name": "eventName",
               "type": {
                 "text": "CustomEvent"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<ThemeSwitchDetail>"
               },
-              "description": "Fires when the theme is switched"
+              "description": "Event dispatched when the theme is switched",
+              "name": "themeSwitch"
             }
           ],
           "attributes": [
@@ -112,6 +183,13 @@
               },
               "description": "The name of the theme switch event",
               "name": "data-event-name"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reveal the new theme in a circle that grows from the control, with a view transition",
+              "name": "data-transition"
             }
           ],
           "superclass": {
@@ -131,10 +209,10 @@
         },
         {
           "kind": "custom-element-definition",
-          "name": "theme-switch",
+          "name": "tagName",
           "declaration": {
-            "name": "ThemeSwitch",
-            "module": "src/index.js"
+            "name": "anonymous_0",
+            "module": "src/ThemeSwitch.js"
           }
         }
       ]

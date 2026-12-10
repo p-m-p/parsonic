@@ -168,6 +168,27 @@ function ThemeSwitch() {
 }
 ```
 
+## Transition
+
+Add the `data-transition` attribute to reveal the new theme in a circle that
+grows from the selected button, using a
+[view transition](https://developer.mozilla.org/docs/Web/API/View_Transition_API).
+Browsers without view transitions, and users who prefer reduced motion, get the
+new theme straight away.
+
+```html
+<theme-switch data-strategy="attribute" data-transition></theme-switch>
+```
+
+The reveal takes 500ms by default, and the `--ts-transition-duration` CSS custom
+property changes it.
+
+```css
+theme-switch {
+  --ts-transition-duration: 800ms;
+}
+```
+
 ## Customising the switch
 
 The default switch is composed of a button group with a sun icon for light mode
