@@ -73,79 +73,15 @@
                 }
               ],
               "description": "Defines the custom element with provided tag name"
-            },
-            {
-              "kind": "field",
-              "name": "#buttons",
-              "privacy": "private",
-              "type": {
-                "text": "array"
-              },
-              "default": "[]"
-            },
-            {
-              "kind": "method",
-              "name": "#activeTheme",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#handleThemeSwitch",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "ev"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#applyTheme",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "strategy"
-                },
-                {
-                  "name": "theme"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#canTransition",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#transitionDuration",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#reveal",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "control"
-                }
-              ],
-              "description": "Grows the new theme in a circle from the centre of the control, over the\nold theme"
             }
           ],
           "events": [
             {
-              "name": "eventName",
+              "name": "themeSwitch",
               "type": {
                 "text": "CustomEvent"
-              }
-            },
-            {
-              "type": {
-                "text": "CustomEvent<ThemeSwitchDetail>"
               },
-              "description": "Event dispatched when the theme is switched",
-              "name": "themeSwitch"
+              "description": "Fires when the theme is switched"
             }
           ],
           "attributes": [
@@ -209,10 +145,10 @@
         },
         {
           "kind": "custom-element-definition",
-          "name": "tagName",
+          "name": "theme-switch",
           "declaration": {
-            "name": "anonymous_0",
-            "module": "src/ThemeSwitch.js"
+            "name": "ThemeSwitch",
+            "module": "src/index.js"
           }
         }
       ]
