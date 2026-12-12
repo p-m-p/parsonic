@@ -309,7 +309,7 @@ importers:
     dependencies:
       cssnano:
         specifier: ^10.0.0
-        version: 10.1.0(postcss@8.5.34)
+        version: 10.1.1(postcss@8.5.34)
       html-minifier:
         specifier: ^5.0.0
         version: 5.5.3
@@ -2002,8 +2002,8 @@ packages:
     resolution: {integrity: sha512-wD5oz5xibMOPHzy13CyGmogB3phdvcDaB5t0W/Nr5Z2O/agcB8YwOz6e2Lsp10pNDzBoDO9nVa3RGs/2BttpHQ==}
     engines: {node: '>= 6'}
 
-  cssnano@10.1.0:
-    resolution: {integrity: sha512-aOiQXXC3wYkxLRizjNgyCVewbnkORJxa/tfAlMIagHrJvihzkhlzHDd2gm+qs5yLUXTQDB96BhWORCa8t2kVfg==}
+  cssnano@10.1.1:
+    resolution: {integrity: sha512-zYenkTu+/EP6oYn48ysClhPMxBRBTgyUqUS7kVLdnFVFDNDJAg7FyYKoRfdqobK+j0TVe19juq61CgtUfO2uXw==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0}
     peerDependencies:
       postcss: ^8.5.34
@@ -5281,7 +5281,7 @@ snapshots:
 
   css-what@7.0.0: {}
 
-  cssnano@10.1.0(postcss@8.5.34):
+  cssnano@10.1.1(postcss@8.5.34):
     dependencies:
       '@colordx/core': 7.5.0
       '@csstools/css-tokenizer': 4.0.3
