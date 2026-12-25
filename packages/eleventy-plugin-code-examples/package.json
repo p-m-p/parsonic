@@ -47,6 +47,6 @@
     "@11ty/eleventy": ">=3.0.0"
   },
   "dependencies": {
-    "diff": "^9.0.0"
+    "diff": "^10.0.0"
   }
 }
