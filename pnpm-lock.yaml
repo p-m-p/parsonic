@@ -312,7 +312,7 @@ importers:
         version: 10.2.0(postcss@8.5.35)
       html-minifier:
         specifier: ^5.0.0
-        version: 5.6.2
+        version: 5.6.3
       postcss:
         specifier: ^8.5.2
         version: 8.5.35
@@ -2589,8 +2589,8 @@ packages:
   hookified@2.2.0:
     resolution: {integrity: sha512-p/LgFzRN5FeoD3DLS6bkUapeye6E4SI6yJs6KetENd18S+FBthqYq2amJUWpt5z0EQwwHemidjY5OqJGEKm5uA==}
 
-  html-minifier@5.6.2:
-    resolution: {integrity: sha512-p0cSY8hp3Io2Y3srTsi9oFNlTO/ia7e50001nr/Z6lQxtGgtt4WZPFCkfZWf2manc17LvW927gagm7k/tOTzUw==}
+  html-minifier@5.6.3:
+    resolution: {integrity: sha512-ZgCIW6yN09r1t9+pzhPeZaZ3qSJAI0sDm4fzXkkpP7J9Ym0GJeENy8xIuN7ZSMbPVvvbWP5bssQDBdBMx4fJtw==}
     engines: {node: '>=22.13'}
     hasBin: true
     peerDependencies:
@@ -5994,7 +5994,7 @@ snapshots:
 
   hookified@2.2.0: {}
 
-  html-minifier@5.6.2:
+  html-minifier@5.6.3:
     dependencies:
       acorn: 8.19.2
       commander: 15.1.0
