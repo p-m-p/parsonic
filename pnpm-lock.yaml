@@ -226,7 +226,7 @@ importers:
         version: 10.17.0(supports-color@7.2.0)
       eslint-config-prettier:
         specifier: ^10.1.5
-        version: 10.2.0(eslint@10.17.0(supports-color@7.2.0))
+        version: 10.3.0(eslint@10.17.0(supports-color@7.2.0))
       eslint-import-resolver-exports:
         specifier: 1.0.0-beta.5
         version: 1.0.0-beta.5(eslint-plugin-import@2.32.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0))(eslint@10.17.0(supports-color@7.2.0))
@@ -2241,8 +2241,8 @@ packages:
     resolution: {integrity: sha512-/veY75JbMK4j1yjvuUxuVsiS/hr/4iHs9FTT6cgTexxdE0Ly/glccBAkloH/DofkjRbZU3bnoj38mOmhkZ0lHw==}
     engines: {node: '>=12'}
 
-  eslint-config-prettier@10.2.0:
-    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
+  eslint-config-prettier@10.3.0:
+    resolution: {integrity: sha512-eJ3JpQvSw06A4l9S+W+XrOV7ZvDRACHJHibU232CvdU++1dZ5LlbSwi6zbsajrloLpF8TX4uxCTIskIRVeKClQ==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
@@ -5589,7 +5589,7 @@ snapshots:
 
   escape-string-regexp@5.0.0: {}
 
-  eslint-config-prettier@10.2.0(eslint@10.17.0(supports-color@7.2.0)):
+  eslint-config-prettier@10.3.0(eslint@10.17.0(supports-color@7.2.0)):
     dependencies:
       eslint: 10.17.0(supports-color@7.2.0)
 
